@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The price of a medal: National Schools' Regatta 2026</title>
+<title>The Price Of A Medal: National Schools' Regatta 2026</title>
 <style>
 :root{color-scheme:light;--bg:#f3f5f9;--s1:#fff;--s2:#eef3f9;--border:#d6dde8;--t1:#14243f;--t2:#4f5d73;--t3:#66728a;--grid:#e6ebf2;--axis:#c9d1e0;--club:#0b67b2;--private:#dc2b28;--state:#1a9e8f;--accent:#0b67b2;--head:#1b3156;--head2:#00386b;--headsub:#c9d1e0;--title:#00386b;--orange:#f28c1c;--g:#e3b71d;--si:#b4bcc8;--b:#c08250}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1626;--s1:#152238;--s2:#1c2c47;--border:#2a3b58;--t1:#eef2f8;--t2:#a9b5c8;--t3:#8e9ab0;--grid:#22324d;--axis:#3a4d6d;--club:#3b82e0;--private:#eb6263;--state:#1fa38f;--accent:#55b9e9;--head:#111f36;--head2:#0b2a4d;--headsub:#a9b5c8;--title:#eef2f8}}
@@ -45,6 +45,7 @@ th button{all:unset;cursor:pointer}th button:hover{color:var(--t1)}th button:foc
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dbt td.sp{min-width:230px;max-width:330px}.dbt td:first-child{min-width:170px}.dbt td:nth-child(2){min-width:110px}
 .muted{color:var(--t3)}a{color:var(--accent)}
+.svh{font-size:14px;margin:4px 0 2px}.svh .muted{font-weight:400}.svb{display:flex;gap:2px;height:26px;margin:4px 0 8px}.svb span{border-radius:3px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:2px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2);margin:4px 0 8px}
 .m{display:inline-flex;width:21px;height:21px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#1b1200}
 .m1{background:var(--g)}.m2{background:var(--si)}.m3{background:var(--b)}.m0{color:var(--t2)}
@@ -63,14 +64,14 @@ dialog form{margin-top:18px}dialog button{border:0;border-radius:6px;background:
 </head>
 <body>
 <header>
-  <h1>The price of a medal</h1>
+  <h1>The Price Of A Medal</h1>
   <p>National Schools' Regatta, 22 to 24 May 2026. What a year of school fees or club membership costs, set against the A finals and medals it came with.</p>
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-tab="dash">Dashboard</button>
-    <button role="tab" aria-selected="false" data-tab="res">A final results</button>
+    <button role="tab" aria-selected="false" data-tab="res">A Final Results</button>
     <button role="tab" aria-selected="false" data-tab="boat">Boat Class</button>
-    <button role="tab" aria-selected="false" data-tab="db">Schools and clubs</button>
-    <button role="tab" aria-selected="false" data-tab="src">Costs, sources and method</button>
+    <button role="tab" aria-selected="false" data-tab="db">Schools And Clubs</button>
+    <button role="tab" aria-selected="false" data-tab="src">Costs, Sources And Method</button>
   </nav>
 </header>
 <main>
@@ -78,6 +79,7 @@ dialog form{margin-top:18px}dialog button{border:0;border-radius:6px;background:
   <div class="f evf">Events<span class="seg" data-k="sex"><button data-v="All">All</button><button data-v="Girls">Girls</button><button data-v="Open">Open</button></span></div>
   <div class="f evf">Age group<span class="seg" data-k="age"><button data-v="All">All</button><button data-v="J14">J14</button><button data-v="J15">J15</button><button data-v="J16">J16</button><button data-v="Senior">J18</button></span></div>
   <div class="f">Private school price<span class="seg" data-k="basis"><button data-v="day">Day place</button><button data-v="board">Boarding place</button></span></div>
+  <label id="rwrap" hidden>Region<select id="rreg"></select></label>
   <label id="qwrap" hidden>Find a school, club or event<input type="search" id="q" placeholder="e.g. Radley or Ch 8+"></label>
 </div>
 <section id="dash">
@@ -88,7 +90,7 @@ dialog form{margin-top:18px}dialog button{border:0;border-radius:6px;background:
     <div class="card"><h2>Who fills the A finals, and who wins them</h2><p class="sub">Share of crews at each finishing place.</p><div class="legend" id="lg1"></div><div id="share"></div></div>
     <div class="card"><h2>Does the dearest boat win?</h2><p class="sub">Each A final, comparing the price of a place in every boat with a known price. State schools with no published rowing charge count as £0.</p><div id="dear"></div></div>
   </div>
-  <div class="card"><h2>Medals by region</h2><p class="sub">Medal-winning crews from each British Rowing region, so an eight counts once. Scottish and Irish entrants have their own groups.</p><div class="legend" id="lg4"></div><div id="regions"></div></div>
+  <div class="card"><h2>Medals by region</h2><p class="sub">Medal-winning crews from each British Rowing region, so an eight counts once. Percentage is the share of all medal-winning crews in the events selected. Scottish and Irish entrants have their own groups.</p><div class="filters" style="margin-bottom:8px"><div class="f">Show<span class="seg" data-k="rg"><button data-v="n">Number</button><button data-v="pc">Percentage</button></span></div></div><div class="legend" id="lg4"></div><div id="regions"></div></div>
   <div class="card"><h2>Price against results</h2>
     <p class="sub">One dot per school or club. The price scale is stretched at the low end so clubs can be told apart. Hover or tap for detail.</p>
     <div class="filters" style="margin-bottom:6px"><div class="f">Count<span class="seg" data-k="yk"><button data-v="fa">A finals</button><button data-v="md">Medals</button><button data-v="g">Golds</button></span></div></div>
@@ -104,9 +106,10 @@ dialog form{margin-top:18px}dialog button{border:0;border-radius:6px;background:
 </section>
 <section id="boat" hidden>
   <div class="card hero"><div class="cap" id="bl"></div><div class="huge" id="bv"></div><p class="lead" id="bd"></p></div>
+  <div class="card"><h2>Sweep vs sculling</h2><p class="sub" id="svn"></p><div class="legend" id="lg5"></div><div class="two" id="sv"></div></div>
   <div class="two">
     <div class="card"><h2>What a medal winner's place costs, by boat</h2><p class="sub">Average annual price per individual medal, coxes included.</p><div id="bbar"></div></div>
-    <div class="card"><h2>Who wins the medals in each boat</h2><p class="sub">Bar length is the share of medal-winning crews, and the number is how many.</p><div class="legend" id="lg3"></div><div id="bshare"></div></div>
+    <div class="card"><h2>Who wins the medals in each boat</h2><p class="sub">Bar length is the share of medal-winning crews, and the number is how many.</p><div class="filters" style="margin-bottom:8px"><div class="f">Medal<span class="seg" data-k="bm"><button data-v="g">Gold</button><button data-v="s">Silver</button><button data-v="b">Bronze</button><button data-v="md">All</button></span></div></div><div class="legend" id="lg3"></div><div id="bshare"></div></div>
   </div>
   <div class="card"><h2>Boat class in detail</h2><p class="sub">Average annual price of a place, by medal colour and by who won. Dearest boat first. A dash means no medals, or no price published.</p><div class="tw" id="btab"></div><p class="sub" id="bno" style="margin-top:12px"></p>
   <p class="sub" style="margin-top:12px">Few state schools publish a rowing charge, so most count as £0 and the state figures are lower than the true cost. Some boats had only one or two A finals, so one result can move their averages a lot.</p></div>
@@ -162,7 +165,7 @@ const D=JSON.parse(document.getElementById('data').textContent),E=D.entrants,F=D
 const T={private:'Private schools',state:'State schools',club:'Clubs'},T1={private:'Private school',state:'State school',club:'Club'},TK=['club','state','private'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gbp=v=>v==null||!isFinite(v)?'<span class="muted">–</span>':'£'+Math.round(v).toLocaleString('en-GB');
-const S={dty:'All',sex:'All',age:'All',basis:'day',yk:'fa',ty:'All',sort:'md',dir:-1};
+const S={bm:'md',rg:'n',dty:'All',sex:'All',age:'All',basis:'day',yk:'fa',ty:'All',sort:'md',dir:-1};
 const price=c=>{const e=E[c];let b=S.basis==='board'?(e.board??e.day):(e.day??e.board);return b==null?null:b+(e.row||0)};
 const star=c=>E[c].type==='state'&&E[c].row==null?'*':'';
 const dot=t=>`<span class="dot" style="background:var(--${t})"></span>`;
@@ -191,7 +194,7 @@ function dash(){
    row('Median annual price',g=>gbp(g.med))+row('Cheapest to dearest',g=>`${gbp(g.min)} to ${gbp(g.max)}`)+row('Entrants with a known price',g=>`${g.kn} of ${g.n}`)+M.map(([m])=>row('Average place, '+W1[m].replace(/^[GSB]|^All/,x=>x.toLowerCase()),g=>`<b>${gbp(g['c'+m])}</b>`)).join('')+'</tbody></table>';
   const lg=TK.map(t=>`<span>${dot(t)}${T[t]}</span>`).join('');$('lg1').innerHTML=$('lg2').innerHTML=$('lg4').innerHTML=lg;regions(rs);
   // share bars
-  const rows=[['Gold',c=>c.pos==1],['Silver',c=>c.pos==2],['Bronze',c=>c.pos==3],['4th and below',c=>!(c.pos>=1&&c.pos<=3)],['All places',c=>1]];
+  const rows=[['Gold',c=>c.pos==1],['Silver',c=>c.pos==2],['Bronze',c=>c.pos==3],['All medals',HIT.md],['4th and below',c=>!(c.pos>=1&&c.pos<=3)],['All places',c=>1]];
   {const W=$('share').clientWidth||560,L=96,w=W-L,h=26,gp=14;let s=`<svg width="${W}" height="${rows.length*(h+gp)}" role="img" aria-label="Share of crews by entrant type at each finishing place">`;
   rows.forEach(([l,fn],i)=>{const cs=rs.flatMap(r=>r.crews).filter(fn),y=i*(h+gp);let x=L;s+=`<text x="0" y="${y+17}" font-size="12.5" fill="var(--t1)">${l}</text>`;TK.forEach(t=>{const n=cs.filter(c=>E[c.code].type===t).length;if(!n)return;const ww=w*n/cs.length,p=Math.round(100*n/cs.length);s+=`<rect x="${x}" y="${y}" width="${Math.max(1,ww-2)}" height="${h}" rx="3" fill="var(--${t})" data-tip="<b>${l}</b><br>${T[t]}: ${n} of ${cs.length} (${p}%)"/>`;if(ww>38)s+=`<text x="${x+ww/2-1}" y="${y+17.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${p}%</text>`;x+=ww})});$('share').innerHTML=s+'</svg>'}
   // dearest
@@ -204,10 +207,10 @@ function regions(rs){
   const o=REG.map(r=>({r,n:0,fa:0,...Object.fromEntries(TK.map(t=>[t,{n:0,i:0}]))})),by=Object.fromEntries(o.map(x=>[x.r,x]));
   rs.forEach(f=>f.crews.forEach(c=>{const e=E[c.code],x=by[e.reg];x.fa++;if(HIT.md(c)){x.n++;x[e.type].n++;x[e.type].i+=f.seats}}));
   o.sort((a,b)=>b.n-a.n||b.fa-a.fa||a.r.localeCompare(b.r));
-  const W=$('regions').clientWidth||900,nar=W<640,L=nar?0:300,top=nar?18:0,h=22,st=h+top+12,mx=Math.max(1,...o.map(x=>x.n)),w=W-L-40;
+  const W=$('regions').clientWidth||900,nar=W<640,L=nar?0:300,top=nar?18:0,h=22,st=h+top+12,mx=Math.max(1,...o.map(x=>x.n)),pct=S.rg==='pc',all=sum(o.map(x=>x.n)),pf=k=>all?(100*k/all).toFixed(1)+'%':'0%',w=W-L-(pct?56:40);
   $('regions').innerHTML=`<svg width="${W}" height="${o.length*st}" role="img" aria-label="Medals by region, split by clubs, state schools and private schools">`+o.map((x,i)=>{const y=i*st+top;let X=L,s=`<text x="0" y="${nar?y-5:y+15.5}" font-size="12.5" fill="var(--t1)">${esc(x.r)}</text>`;
-    TK.forEach(t=>{const k=x[t].n;if(!k)return;const ww=w*k/mx;s+=`<rect x="${X}" y="${y}" width="${Math.max(1,ww-2)}" height="${h}" rx="3" fill="var(--${t})" data-tip="${esc(`<b>${esc(x.r)}</b><br>${T[t]}: ${k} of ${x.n} medal${x.n===1?'':'s'} (${Math.round(100*k/x.n)}%)<br>${x[t].i} individual medals, coxes included`)}"/>`;if(ww>18)s+=`<text x="${X+ww/2-1}" y="${y+15.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${k}</text>`;X+=ww});
-    return s+`<text x="${X+6}" y="${y+15.5}" font-size="12.5" font-weight="700" fill="var(--t1)">${x.n}</text>`}).join('')+'</svg>'
+    TK.forEach(t=>{const k=x[t].n;if(!k)return;const ww=w*k/mx,lb=pct?pf(k):k;s+=`<rect x="${X}" y="${y}" width="${Math.max(1,ww-2)}" height="${h}" rx="3" fill="var(--${t})" data-tip="${esc(`<b>${esc(x.r)}</b><br>${T[t]}: ${k} of ${x.n} medal${x.n===1?'':'s'} (${Math.round(100*k/x.n)}% of the region)<br>${pf(k)} of all medal-winning crews<br>${x[t].i} individual medals, coxes included`)}"/>`;if(ww>(pct?42:18))s+=`<text x="${X+ww/2-1}" y="${y+15.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${lb}</text>`;X+=ww});
+    return s+`<text x="${X+6}" y="${y+15.5}" font-size="12.5" font-weight="700" fill="var(--t1)">${pct?pf(x.n):x.n}</text>`}).join('')+'</svg>'
 }
 function scatter(tl){
   const el=$('scatter'),W=el.clientWidth||900,H=380,L=44,R=20,B=44,Tp=16,k=S.yk,pts=tl.filter(x=>x.p!=null);
@@ -230,12 +233,13 @@ function league(tl){
   $('league').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=k==='name'||k[0]==='c'?1:-1}league(tally(races()));$('league').querySelector(`[data-s=${k}]`).focus()})
 }
 function results(){
-  const q=$('q').value.trim().toLowerCase();
-  const rs=races().filter(r=>!q||(r.event+' '+r.cup).toLowerCase().includes(q)||r.crews.some(c=>E[c.code].name.toLowerCase().includes(q)));
-  $('resn').innerHTML=`${rs.length} A final${rs.length===1?'':'s'}. Price is one annual place at the school or club. * marks a state school with no published rowing charge, counted as £0.`;
+  const q=$('q').value.trim().toLowerCase(),rg=$('rreg').value,inR=c=>rg!=='All'&&E[c.code].reg===rg;
+  const rs=races().filter(r=>(rg==='All'||r.crews.some(inR))&&(!q||(r.event+' '+r.cup).toLowerCase().includes(q)||r.crews.some(c=>E[c.code].name.toLowerCase().includes(q))));
+  const rc=rs.flatMap(r=>r.crews.filter(inR)),ct=p=>rc.filter(c=>c.pos==p).length;
+  $('resn').innerHTML=`${rs.length} A final${rs.length===1?'':'s'}${rg==='All'?'':` with a crew from ${esc(rg)}, highlighted below. They filled ${rc.length} place${rc.length===1?'':'s'} and won ${ct(1)} gold, ${ct(2)} silver and ${ct(3)} bronze`}. Price is one annual place at the school or club. * marks a state school with no published rowing charge, counted as £0.`;
   $('events').innerHTML=rs.map(r=>{const pr=r.crews.map(c=>price(c.code)),W=r.crews.find(c=>c.pos==1),wp=price(W.code),kp=pr.filter(p=>p!=null),hi=Math.max(...kp),lo=Math.min(...kp);
    const note=wp==null?'The winner publishes no price.':wp===hi&&kp.length>1?'The dearest boat won.':wp===lo&&kp.length>1?'The cheapest boat won.':'';
-   return `<div class="card"><h2>${esc(r.event)}</h2><p class="sub">${esc(r.cup)}. ${r.day}. <a href="https://regatta.time-team.nl/nsr/2026/results/${r.file}">Full result</a></p><div class="tw"><table><thead><tr><th></th><th>Crew</th><th class="n">Time</th><th class="n">Annual price</th></tr></thead><tbody>${r.crews.map((c,i)=>{const p=pr[i],e=E[c.code],hit=q&&e.name.toLowerCase().includes(q);return `<tr${hit?' style="background:var(--s2)"':''}><td><span class="m m${c.pos<=3&&c.pos?c.pos:0}">${c.pos||'–'}</span></td><td>${dot(e.type)}${hit?'<b>':''}${esc(e.name)}${hit?'</b>':''}${c.sfx?` <span class="muted">${c.sfx}</span>`:''}</td><td class="n">${c.time||'<span class="muted">Did not finish</span>'}</td><td class="n">${gbp(p)}${p!=null?star(c.code):''}</td></tr>`}).join('')}</tbody></table></div>${note?`<p class="ev-foot">${note}</p>`:''}</div>`}).join('')||'<p>No A finals match that search.</p>';
+   return `<div class="card"><h2>${esc(r.event)}</h2><p class="sub">${esc(r.cup)}. ${r.day}. <a href="https://regatta.time-team.nl/nsr/2026/results/${r.file}">Full result</a></p><div class="tw"><table><thead><tr><th></th><th>Crew</th><th class="n">Time</th><th class="n">Annual price</th></tr></thead><tbody>${r.crews.map((c,i)=>{const p=pr[i],e=E[c.code],hit=(q&&e.name.toLowerCase().includes(q))||inR(c);return `<tr${hit?' style="background:var(--s2)"':''}><td><span class="m m${c.pos<=3&&c.pos?c.pos:0}">${c.pos||'–'}</span></td><td>${dot(e.type)}${hit?'<b>':''}${esc(e.name)}${hit?'</b>':''}${c.sfx?` <span class="muted">${c.sfx}</span>`:''}</td><td class="n">${c.time||'<span class="muted">Did not finish</span>'}</td><td class="n">${gbp(p)}${p!=null?star(c.code):''}</td></tr>`}).join('')}</tbody></table></div>${note?`<p class="ev-foot">${note}</p>`:''}</div>`}).join('')||'<p>No A finals match those filters.</p>';
 }
 function sources(){
   $('npub').textContent=Object.values(E).filter(e=>e.type==='state'&&e.row==null).length;
@@ -245,7 +249,7 @@ function sources(){
 const BN={'8+':'Eight','8x+':'Octuple scull','4+':'Coxed four','4-':'Coxless four','4x+':'Coxed quad','4x':'Coxless quad','2x':'Double scull','2-':'Pair','1x':'Single scull'};
 function boats(){
   const rs=races(),cl=Object.keys(BN).map(b=>{const f=rs.filter(r=>r.boat===b);return{b,f,h:people(f,'md')}}).filter(x=>x.f.length).sort((x,y)=>(y.h.avg??-1)-(x.h.avg??-1));
-  const mc=(f,t)=>sum(f.map(r=>r.crews.filter(c=>HIT.md(c)&&(!t||E[c.code].type===t)).length));
+  const mc=(f,t,m='md')=>sum(f.map(r=>r.crews.filter(c=>HIT[m](c)&&(!t||E[c.code].type===t)).length));
   const sel=[S.sex==='All'?'':S.sex,S.age==='All'?'':S.age==='Senior'?'J18':S.age].filter(Boolean).join(' '),hi=cl[0],lo=cl.filter(x=>x.h.avg!=null).at(-1);
   $('bl').textContent=`Dearest boat to win a medal in${sel?` (${sel} events)`:''}: ${BN[hi.b].toLowerCase()} (${hi.b})`;
   $('bv').innerHTML=gbp(hi.h.avg)+'<span class="per"> a year</span>';
@@ -253,12 +257,16 @@ function boats(){
   $('bd').innerHTML=`Private schools won ${pv} of the ${all} podium places in this boat.`+(lo!==hi?` The cheapest boat to medal in is the ${BN[lo.b].toLowerCase()} (${lo.b}), where the average winner's place costs ${gbp(lo.h.avg)} a year.`:'');
   {const W=$('bbar').clientWidth||560,L=128,R=66,h=22,gp=14,mx=Math.max(...cl.map(x=>x.h.avg||0),1);
   $('bbar').innerHTML=`<svg width="${W}" height="${cl.length*(h+gp)}" role="img" aria-label="Average annual price per medal winner by boat class">`+cl.map((x,i)=>{const y=i*(h+gp),w=Math.max(2,(W-L-R)*(x.h.avg||0)/mx);return `<text x="0" y="${y+15.5}" font-size="12.5" fill="var(--t1)"><tspan font-weight="700">${x.b}</tspan> <tspan fill="var(--t2)">${BN[x.b]}</tspan></text><rect x="${L}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--orange)" data-tip="${esc(`<b>${BN[x.b]} (${x.b})</b><br>${gbp(x.h.avg)} a year on average<br>${x.h.kn} individual medals with a known price`)}"/><text x="${L+w+7}" y="${y+15.5}" font-size="12.5" font-weight="700" fill="var(--t1)">${x.h.avg==null?'–':'£'+Math.round(x.h.avg).toLocaleString('en-GB')}</text>`}).join('')+'</svg>'}
-  $('lg3').innerHTML=TK.map(t=>`<span>${dot(t)}${T[t]}</span>`).join('');
+  $('lg3').innerHTML=$('lg5').innerHTML=TK.map(t=>`<span>${dot(t)}${T[t]}</span>`).join('');
   {const W=$('bshare').clientWidth||560,L=128,w=W-L,h=22,gp=14;let s=`<svg width="${W}" height="${cl.length*(h+gp)}" role="img" aria-label="Share of medal-winning crews by entrant type for each boat class">`;
-  cl.forEach((c,i)=>{const y=i*(h+gp),n=mc(c.f);let x=L;s+=`<text x="0" y="${y+15.5}" font-size="12.5" fill="var(--t1)"><tspan font-weight="700">${c.b}</tspan> <tspan fill="var(--t2)">${BN[c.b]}</tspan></text>`;TK.forEach(t=>{const k=mc(c.f,t);if(!k)return;const ww=w*k/n;s+=`<rect x="${x}" y="${y}" width="${Math.max(1,ww-2)}" height="${h}" rx="3" fill="var(--${t})" data-tip="${esc(`<b>${BN[c.b]} (${c.b})</b><br>${T[t]}: ${k} of ${n} medals (${Math.round(100*k/n)}%)`)}"/>`;if(ww>20)s+=`<text x="${x+ww/2-1}" y="${y+15.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${k}</text>`;x+=ww})});$('bshare').innerHTML=s+'</svg>'}
+  cl.forEach((c,i)=>{const y=i*(h+gp),n=mc(c.f,0,S.bm);let x=L;s+=`<text x="0" y="${y+15.5}" font-size="12.5" fill="var(--t1)"><tspan font-weight="700">${c.b}</tspan> <tspan fill="var(--t2)">${BN[c.b]}</tspan></text>`;TK.forEach(t=>{const k=mc(c.f,t,S.bm);if(!k)return;const ww=w*k/n;s+=`<rect x="${x}" y="${y}" width="${Math.max(1,ww-2)}" height="${h}" rx="3" fill="var(--${t})" data-tip="${esc(`<b>${BN[c.b]} (${c.b})</b><br>${T[t]}: ${k} of ${n} ${{g:'gold',s:'silver',b:'bronze',md:'medal'}[S.bm]}${S.bm==='md'?(n===1?'':'s'):' medal'+(n===1?'':'s')} (${Math.round(100*k/n)}%)`)}"/>`;if(ww>20)s+=`<text x="${x+ww/2-1}" y="${y+15.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${k}</text>`;x+=ww})});$('bshare').innerHTML=s+'</svg>'}
   const line=(l,f,b)=>{const a=m=>gbp(people(f,m).avg),g=t=>gbp(people(f,'md',t).avg),q=b?'b':'span';return `<tr><td>${l}</td><td class="n">${f.length}</td><td class="n">${mc(f)}</td><td class="n">${people(f,'md').n}</td><td class="n"><b>${a('md')}</b></td>${['g','s','b','fa'].map(m=>`<td class="n"><${q}>${a(m)}</${q}></td>`).join('')}${TK.map(t=>`<td class="n"><${q}>${g(t)}</${q}></td>`).join('')}</tr>`};
   const sc=rs.filter(r=>r.boat.includes('x')),sw=rs.filter(r=>!r.boat.includes('x'));
-  $('btab').innerHTML=`<table><thead><tr><th>Boat</th><th class="n">A finals</th><th class="n">Medal crews</th><th class="n">Individual medals</th><th class="n">All medallists</th><th class="n">Gold</th><th class="n">Silver</th><th class="n">Bronze</th><th class="n">A finalists</th>${TK.map(t=>`<th class="n">${dot(t)}${T[t]}</th>`).join('')}</tr></thead><tbody>${cl.map(x=>line(`<b>${x.b}</b> <span class="muted">${BN[x.b]}</span>`,x.f)).join('')}${sw.length?line('<b>All sweep</b> <span class="muted">one oar each</span>',sw,1):''}${sc.length?line('<b>All sculling</b> <span class="muted">two oars each</span>',sc,1):''}${line('<b>Every boat</b>',rs,1)}</tbody></table>`;
+  const sv=[['Sweep',sw],['Sculling',sc]].map(([l,f])=>({l,f,h:people(f,'md'),n:mc(f)}));
+  const [a1,a2]=sv.map(x=>x.h.avg),pp=x=>Math.round(100*mc(x.f,'private')/x.n);
+  $('svn').textContent=(a1&&a2?`A ${a1>=a2?'sweep':'sculling'} medal winner's place costs ${(Math.max(a1,a2)/Math.min(a1,a2)).toFixed(1)} times as much as a ${a1>=a2?'sculling':'sweep'} one. `:'')+(sv.every(x=>x.n)?`Private schools won ${pp(sv[0])}% of the sweep medals and ${pp(sv[1])}% of the sculling medals. `:'')+'Bars show the share of medal-winning crews.';
+  $('sv').innerHTML=sv.map(x=>`<div><h3 class="svh">${x.l}</h3>`+(x.f.length?`<div class="big">${gbp(x.h.avg)}</div><div class="cap">a year, average medal winner</div><div class="svb">${TK.map(t=>{const k=mc(x.f,t),q=100*k/x.n;return k?`<span style="flex:${k};background:var(--${t})" data-tip="${esc(`<b>${x.l}</b><br>${T[t]}: ${k} of ${x.n} medals (${Math.round(q)}%)`)}">${q>=9?Math.round(q)+'%':''}</span>`:''}).join('')}</div><table><thead><tr><th></th>${TK.map(t=>`<th class="n">${T[t]}</th>`).join('')}</tr></thead><tbody><tr><td>Medals</td>${TK.map(t=>`<td class="n">${mc(x.f,t)}</td>`).join('')}</tr><tr><td>Golds</td>${TK.map(t=>`<td class="n">${mc(x.f,t,'g')}</td>`).join('')}</tr><tr><td>Average place</td>${TK.map(t=>`<td class="n">${gbp(people(x.f,'md',t).avg)}</td>`).join('')}</tr></tbody></table><p class="ev-foot">${x.f.length} A final${x.f.length===1?'':'s'}: ${Object.keys(BN).filter(b=>x.f.some(f=>f.boat===b)).join(', ')}</p>`:'<p class="sub">No A finals in the events selected.</p>')+'</div>').join('');
+  $('btab').innerHTML=`<table><thead><tr><th>Boat</th><th class="n">A finals</th><th class="n">Medal crews</th><th class="n">Individual medals</th><th class="n">All medallists</th><th class="n">Gold</th><th class="n">Silver</th><th class="n">Bronze</th><th class="n">A finalists</th>${TK.map(t=>`<th class="n">${dot(t)}${T[t]}</th>`).join('')}</tr></thead><tbody>${cl.map(x=>line(`<b>${x.b}</b> <span class="muted">${BN[x.b]}</span>`,x.f)).join('')}${sw.length?line('<b>All sweep</b>',sw,1):''}${sc.length?line('<b>All sculling</b>',sc,1):''}${line('<b>Every boat</b>',rs,1)}</tbody></table>`;
   const no=Object.keys(BN).filter(b=>!cl.some(x=>x.b===b));$('bno').textContent=no.length?`No A finals in these events for: ${no.map(b=>`${b} (${BN[b].toLowerCase()})`).join(', ')}.`:'';
   bind($('boat'));
 }
@@ -279,11 +287,12 @@ function database(){
   $('dbt').innerHTML=a.length?`<table class="dbt"><thead><tr>${dcols.map(([c,l])=>`<th class="${DN.has(c)?'n':''}" aria-sort="${k===c?(DS.dir>0?'ascending':'descending'):'none'}">${c==='web'?l:`<button data-s="${c}">${l}${k===c?(DS.dir>0?' ▲':' ▼'):''}</button>`}</th>`).join('')}</tr></thead><tbody>${a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${dot(x.type)}${T1[x.type]}</span></td><td>${esc(x.reg)}</td><td class="n">${x.type==='club'?'<span class="muted">–</span>':x.type==='state'?'£0':gbp(x.tu)+(x.bd?'<br><span class="muted">boarding</span>':'')}</td><td class="n">${x.rw==null?np:gbp(x.rw)}</td><td class="n"><b>${x.p==null?np:gbp(x.p)+star(x.code)}</b></td><td class="n">${x.ent}</td><td class="n">${x.fa}</td><td class="n">${z(x.g)}</td><td class="n">${z(x.s)}</td><td class="n">${z(x.b)}</td><td class="sp">${x.st==='none'?'<span class="muted">None found</span>':esc(x.sup)+(x.sl?` <a href="${esc(x.sl)}" target="_blank" rel="noopener" aria-label="Source for ${esc(x.name)} support">Details</a>`:'')}</td><td><a href="${esc(x.web)}" target="_blank" rel="noopener" aria-label="${esc(x.name)} website">Visit</a></td></tr>`).join('')}</tbody></table>`:'<p>No schools or clubs match those filters.</p>';
   $('dbt').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const c=b.dataset.s;if(DS.sort===c)DS.dir*=-1;else{DS.sort=c;DS.dir=['ent','fa','g','s','b'].includes(c)?-1:1}database();$('dbt').querySelector(`[data-s=${c}]`).focus()})
 }
+$('rreg').innerHTML='<option value="All">All regions</option>'+REG.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');$('rreg').onchange=results;
 ['dreg','dsup'].forEach(i=>$(i).onchange=database);$('dq').oninput=database;
 let tab='dash';
 function render(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[s.dataset.k])));if(tab==='dash')dash();if(tab==='res')results();if(tab==='db')database();if(tab==='boat')boats()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S[b.parentNode.dataset.k]=b.dataset.v;render()});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['dash','res','boat','db','src'].forEach(i=>$(i).hidden=i!==tab);document.querySelectorAll('.evf').forEach(x=>x.hidden=tab==='db');$('shared').hidden=tab==='src';$('qwrap').hidden=tab!=='res';render()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['dash','res','boat','db','src'].forEach(i=>$(i).hidden=i!==tab);document.querySelectorAll('.evf').forEach(x=>x.hidden=tab==='db');$('shared').hidden=tab==='src';$('qwrap').hidden=$('rwrap').hidden=tab!=='res';render()});
 $('q').oninput=results;let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120)});
 sources();render();
 const wel=$('welcome');wel.onclick=e=>{if(e.target!==wel)return;const r=wel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)wel.close()};wel.showModal();
